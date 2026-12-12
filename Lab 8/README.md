@@ -2,24 +2,40 @@ Part 1 — Graph Representation
 Section 1.1 — Edge list
 Edge	Connected nodes
 a	U — V
+
 b	V — Z
+
 c	V — V (self-loop)
+
 d	Z — W
+
 e	Z — X
+
 f	W — X
+
 g	U — W
+
 h	W — Y
+
 j	U — Y
+
 Section 1.2 — Adjacency list and degree
 For the undirected graph, each ordinary edge appears in both endpoint lists. The self-loop contributes two incidences to V's degree.
 Node	Neighbors	Degree
 U	V, W, Y	3
+
 V	U, V, V, Z	4
+
 W	U, X, Y, Z	4
+
 X	W, Z	2
+
 Y	U, W	2
+
 Z	V, W, X	3
+
 Java implementation:
+
 public static Map<String, List<String>> buildGraph() {
     Map<String, List<String>> graph = new HashMap<>();
 
@@ -56,7 +72,9 @@ public static Map<String, List<String>> buildGraph() {
 
     return graph;
 }
+
 Reflection 1.2: The adjacency list requires O(V+E) space. Each ordinary undirected edge appears twice because both endpoints must store the other as a neighbor. A self-loop appears twice in V's list under the incidence convention used here.
+
 Section 1.3 — Adjacency matrix
 Node indexes: U=0, V=1, W=2, X=3, Y=4, Z=5.
 	U	V	W	X	Y	Z
@@ -86,10 +104,12 @@ public static int[][] buildMatrix() {
 
     return matrix;
 }
+
 Reflection 1.3:
 •	Total cells: 66=36.
 •	Non-zero cells: 17, including the self-loop.
 •	An adjacency list is generally preferable for sparse graphs because it uses less space when there are relatively few edges.
+
 Section 1.4 — List versus matrix
 Operation	Adjacency list	Adjacency matrix
 Space	O(V+E)	O(V2)
@@ -97,6 +117,7 @@ Check if edge exists	O((u))	O(1)
 List all neighbors	O((u))	O(V)
 Full traversal	O(V+E)	O(V2)
 Reflection 1.4: Checking one edge costs O((u)) on an adjacency list and O(1) on a matrix. Listing neighbors costs O((u)) on a list and O(V) on a matrix. An adjacency list is preferable for a sparse graph because it stores only existing edges rather than reserving space for every possible edge.
+
 Section 1.5 — Integer-node adjacency list
 Given:
 int[][] edges = {
@@ -148,6 +169,7 @@ o	Node 3: 1
 o	Node 4: 1
 3.	Node 2 has the highest degree.
 4.	BFS starting at node 3: 3, 2, 1, 4. The order is different because BFS begins at a different starting vertex.
+
 Section 2.3 — BFS trace exercise
 BFS from node 1:
 Step	Dequeue	Neighbors enqueued	Queue after step
@@ -166,6 +188,7 @@ Init	—	—	[0]
 4	3	None	[]
 Traversal order: 0, 1, 2, 3
 Nodes 4 and 5 are never visited because they belong to a disconnected component that has no path to node 0.
+
 Section 2.4 — BFS Java implementation
 public static void bfs(
     Map<Integer, List<Integer>> graph, int start) {
@@ -192,6 +215,7 @@ public static void bfs(
         }
     }
 }
+
 Section 2.5 — Debugging exercise
 Bug 1: Without a visited set, nodes are repeatedly added to the queue. A graph containing a cycle can cause an infinite loop.
 Bug 2: graph.get(current) throws a NullPointerException when current is not a key in the map.
@@ -219,6 +243,7 @@ public static void bfs(
         }
     }
 }
+
 Section 2.6 — BFS on an adjacency matrix
 Representation	How BFS finds neighbors	Total BFS time
 Adjacency list	Iterates through graph.get(current)	O(V+E)
@@ -229,6 +254,7 @@ for (int neighbor = 0; neighbor < matrix.length; neighbor++) {
         // Process neighbor
     }
 }
+
 Section 2.7 — Complexity and reflection
 Metric	Value	Explanation
 Time	O(V+E)	Each vertex is visited once and each edge is examined.
